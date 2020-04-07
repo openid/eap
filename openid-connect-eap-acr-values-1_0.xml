@@ -23,7 +23,7 @@
 
   <front>
     <title abbrev="OpenID Connect EAP ACR Values 1.0">OpenID Connect
-    Extended Authentication Profile (EAP) ACR Values 1.0 - draft 00</title>
+    Extended Authentication Profile (EAP) ACR Values 1.0 - draft 01</title>
 
     <author fullname="Michael B. Jones" initials="M.B." surname="Jones">
       <organization abbrev="Microsoft">Microsoft</organization>
@@ -33,7 +33,7 @@
       </address>
     </author>
 
-    <date day="5" month="July" year="2016" />
+    <date day="7" month="April" year="2020" />
 
     <workgroup>OpenID Extended Authentication Profile (EAP) Working Group</workgroup>
 
@@ -396,7 +396,7 @@
     </section>
 
     <section anchor="Notices" title="Notices">
-      <t>Copyright (c) 2016 The OpenID Foundation.</t>
+      <t>Copyright (c) 2020 The OpenID Foundation.</t>
 
       <t>The OpenID Foundation (OIDF) grants to any Contributor, developer,
       implementer, or other interested party a non-exclusive, royalty free,
@@ -446,6 +446,15 @@
 
     <section anchor="History" title="Document History">
       <t>[[ To be removed from the final specification ]]</t>
+
+      <t>
+	-01
+	<list style="symbols">
+          <t>
+	    Test pull requests to new Git repository https://bitbucket.org/openid/eap/.
+	  </t>
+        </list>
+      </t>
 
       <t>
 	-00
