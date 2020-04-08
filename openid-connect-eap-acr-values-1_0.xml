@@ -451,7 +451,7 @@
 	-01
 	<list style="symbols">
           <t>
-	    Test push to new Git repository https://bitbucket.org/openid/eap/.
+	    Test push to new Git repository https://bitbucket.org/openid/eap/. Also a test
 	  </t>
         </list>
       </t>
