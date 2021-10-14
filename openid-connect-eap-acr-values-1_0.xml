@@ -29,11 +29,11 @@
       <organization abbrev="Microsoft">Microsoft</organization>
       <address>
         <email>mbj@microsoft.com</email>
-	<uri>http://self-issued.info/</uri>
+	<uri>https://self-issued.info/</uri>
       </address>
     </author>
 
-    <date day="7" month="April" year="2020" />
+    <date day="13" month="October" year="2021" />
 
     <workgroup>OpenID Extended Authentication Profile (EAP) Working Group</workgroup>
 
@@ -85,8 +85,8 @@
 	and another is defined that requests that
 	phishing-resistant authentication with a hardware-protected key be performed.
 	These policies can be satisfied, for instance,
-	by using W3C scoped credentials <xref target="W3C.WD-webauthn-20160531"/>
-	or FIDO authenticators.	<!-- TBD Add a reference once there's a public FIDO 2.0 reference -->
+	by using W3C scoped credentials <xref target="W3C.REC-webauthn-2-20210408"/>
+	or FIDO authenticators <xref target="FIDO.v2.1-ps-20210615"/>.
       </t>
 
       <section anchor="rnc" title="Requirements Notation and Conventions">
@@ -115,9 +115,7 @@
       </section>
     </section>
 
-
     <section anchor="acrValues" title="Authentication Context Class Reference Values">
-
       <t>
 	The <spanx style="verb">acr</spanx> (Authentication Context Class Reference) claim
 	and associated <spanx style="verb">acr_values</spanx> request parameter
@@ -155,6 +153,31 @@
       </t>
     </section>
 
+    <section anchor="amrValue" title="Authentication Method Reference Value">
+      <t>
+	The IANA "Authentication Method Reference Values" registry <xref target="IANA.AMR"/>
+	established by <xref target="RFC8176"/>
+	contains Authentication Method Reference values to use in
+	the <spanx style="verb">amr</spanx> (Authentication Methods References) claim
+	<xref target="OpenID.Core"/>.
+	The following Authentication Method Reference value
+	is defined by this specification:
+
+	<list style="hanging">
+
+	  <t hangText="pop">
+	    <vspace/>
+	    Proof-of-possession of a key.
+	    Unlike the existing <spanx style="verb">hwk</spanx>
+	    and <spanx style="verb">swk</spanx> methods,
+	    it is unspecified whether the proof-of-possession key is
+	    hardware-secured or software-secured.
+	  </t>
+
+	</list>
+      </t>
+    </section>
+
     <section anchor="Security" title="Security Considerations">
       <t>
 	Per commonly accepted security practices, it should be noted that
@@ -177,19 +200,19 @@
       <section title="Level of Assurance Profiles Registration" anchor="acrReg">
 	<t>
 	  This specification registers the following values
-	  in the IANA "Level of Assurance Profiles" registry
+	  in the IANA "Level of Assurance (LoA) Profiles" registry
 	  <xref target="IANA.LoA"/>
 	  established by <xref target="RFC6711"/>:
 	</t>
 
-	<section anchor='ClaimsContents' title='Registry Contents'>
+	<section anchor='acrContents' title='Registry Contents'>
 	  <t> <?rfc subcompact="yes"?>
 	    <list style='symbols'>
 	      <t>
 		URI: http://schemas.openid.net/pape/policies/2007/06/phishing-resistant
 	      </t>
 	      <t>
-		Name: phr
+		Name: <spanx style="verb">phr</spanx>
 	      </t>
 	      <t>
 		Informational URI: [[ this specification ]]
@@ -198,7 +221,7 @@
 		Reference: mbj@microsoft.com
 	      </t>
 	      <t>
-		Context Class: TBD
+		Context Class: N/A
 	      </t>
 	    </list>
 	  </t>
@@ -208,7 +231,7 @@
 		URI: http://schemas.openid.net/acr/2016/07/phishing-resistant-hardware
 	      </t>
 	      <t>
-		Name: phrh
+		Name: <spanx style="verb">phrh</spanx>
 	      </t>
 	      <t>
 		Informational URI: [[ this specification ]]
@@ -217,7 +240,36 @@
 		Reference: mbj@microsoft.com
 	      </t>
 	      <t>
-		Context Class: TBD
+		Context Class: N/A
+	      </t>
+	    </list>
+	  </t>
+	</section>
+	<?rfc subcompact="no"?>
+      </section>
+
+      <section title="Authentication Method Reference Values Registration" anchor="amrReg">
+	<t>
+	  This specification registers the following value
+	  in the IANA "Authentication Method Reference Values" registry
+	  <xref target="IANA.AMR"/>
+	  established by <xref target="RFC8176"/>:
+	</t>
+
+	<section anchor='amrContents' title='Registry Contents'>
+	  <t> <?rfc subcompact="yes"?>
+	    <list style='symbols'>
+	      <t>
+		Authentication Method Reference Name: <spanx style="verb">pop</spanx>
+	      </t>
+	      <t>
+		Authentication Method Reference Description: Proof-of-possession of a key
+	      </t>
+	      <t>
+		Change Controller: OpenID Foundation Enhanced Authentication Profile Working Group - openid-specs-eap@lists.openid.net
+	      </t>
+	      <t>
+		Specification Document(s): [[ this specification ]]
 	      </t>
 	    </list>
 	  </t>
@@ -234,8 +286,9 @@
       <?rfc include="http://xml2rfc.tools.ietf.org/public/rfc/bibxml/reference.RFC.2119"?>
       <?rfc include="http://xml2rfc.tools.ietf.org/public/rfc/bibxml/reference.RFC.6711"?>
       <?rfc include="http://xml2rfc.tools.ietf.org/public/rfc/bibxml/reference.RFC.6749"?>
+      <?rfc include="http://xml2rfc.tools.ietf.org/public/rfc/bibxml/reference.RFC.8176"?>
 
-      <reference anchor="OpenID.Core" target="http://openid.net/specs/openid-connect-core-1_0.html">
+      <reference anchor="OpenID.Core" target="https://openid.net/specs/openid-connect-core-1_0.html">
         <front>
           <title>OpenID Connect Core 1.0</title>
 
@@ -263,9 +316,19 @@
         </front>
       </reference>
 
-      <reference anchor="IANA.LoA" target="http://www.iana.org/assignments/loa-profiles">
+      <reference anchor="IANA.LoA" target="https://www.iana.org/assignments/loa-profiles">
         <front>
-          <title>Level of Assurance Profiles</title>
+          <title>Level of Assurance (LoA) Profiles</title>
+          <author>
+            <organization>IANA</organization>
+          </author>
+	  <date/>
+        </front>
+      </reference>
+
+      <reference anchor="IANA.AMR" target="https://www.iana.org/assignments/authentication-method-reference-values">
+        <front>
+          <title>Authentication Method Reference Values</title>
           <author>
             <organization>IANA</organization>
           </author>
@@ -276,114 +339,87 @@
     </references>
 
     <references title="Informative References">
-      <reference anchor="OpenID.PAPE" target="http://openid.net/specs/openid-provider-authentication-policy-extension-1_0.html">
+      <reference anchor="OpenID.PAPE" target="https://openid.net/specs/openid-provider-authentication-policy-extension-1_0.html">
 	<front>
 	  <title abbrev="OpenID Provider Auth Policy Extension">OpenID Provider
 	  Authentication Policy Extension 1.0</title>
 	  <author fullname="David Recordon" initials="D.R" surname="Recordon">
 	    <organization abbrev="Six Apart">Six Apart, Ltd.</organization>
-	    <address>
-	      <postal>
-		<street>548 4th Street</street>
-		<city>San Francisco</city>
-		<region>CA</region>
-		<code>94107</code>
-		<country>USA</country>
-	      </postal>
-	      <email>david@sixapart.com</email>
-	      <uri>http://www.sixapart.com/</uri>
-	    </address>
 	  </author>
 	  <author fullname="Michael B. Jones" initials="M.J" surname="Jones">
 	    <organization abbrev="Microsoft">Microsoft Corporation</organization>
-	    <address>
-	      <postal>
-		<street>One Microsoft Way, Building 40/5138</street>
-		<city>Redmond</city>
-		<region>WA</region>
-		<code>98052</code>
-		<country>USA</country>
-	      </postal>
-	      <email>mbj@microsoft.com</email>
-	      <uri>http://www.microsoft.com/</uri>
-	    </address>
 	  </author>
 	  <author fullname="Johnny Bufu" initials="J.B" role="editor" surname="Bufu">
 	    <organization>Independent</organization>
-	    <address>
-	      <email>johnny.bufu@gmail.com</email>
-	      <uri></uri>
-	    </address>
 	  </author>
 	  <author fullname="Jonathan Daugherty" initials="J.D" role="editor"
 		  surname="Daugherty">
 	    <organization>JanRain</organization>
-	    <address>
-	      <postal>
-		<street>5331 SW Macadam Ave. #375</street>
-		<city>Portland</city>
-		<region>OR</region>
-		<code>97239</code>
-		<country>USA</country>
-	      </postal>
-	      <email>cygnus@janrain.com</email>
-	      <uri>http://janrain.com/</uri>
-	    </address>
 	  </author>
 	  <author fullname="Nat Sakimura" initials="N.S" surname="Sakimura">
 	    <organization abbrev="NRI">Nomura Research Institute, Ltd.</organization>
-	    <address>
-	      <postal>
-		<street>Marunouchi Kitaguchi Building, 1-6-5 Marunouchi</street>
-		<city>Chiyoda-ku</city>
-		<region>Tokyo</region>
-		<code>100-0005</code>
-		<country>Japan</country>
-	      </postal>
-	      <email>n-sakimura@nri.co.jp</email>
-	      <uri>http://www.nri.co.jp/</uri>
-	    </address>
 	  </author>
 	  <date day="30" month="December" year="2008" />
 	</front>
       </reference>
 
       <reference
-	  target="http://www.w3.org/TR/2016/WD-webauthn-20160531/"
-	  anchor="W3C.WD-webauthn-20160531">
+	  target="https://www.w3.org/TR/2021/REC-webauthn-2-20210408/"
+	  anchor="W3C.REC-webauthn-2-20210408">
 	<front>
-	  <title>Web Authentication: A Web API for accessing scoped credentials</title>
+	  <title>Web Authentication: An API for accessing Public Key Credentials Level 2</title>
 
-	  <author fullname="Vijay Bharadwaj" initials="V." surname="Bharadwaj">
+	  <author fullname="Jeff Hodges" initials="J." surname="Hodges">
+	    <organization>Google</organization>
+	  </author>
+	  <author fullname="J.C. Jones" initials="J.C." surname="Jones">
+	    <organization>Mozilla</organization>
+	  </author>
+	  <author fullname="Michael B. Jones" initials="M.B." surname="Jones">
 	    <organization>Microsoft</organization>
 	  </author>
-	  <author fullname="Hubert Le Van Gong" initials="H." surname="Le Van Gong">
-	    <organization>PayPal</organization>
+	  <author fullname="Akshay Kumar" initials="A." surname="Kumar">
+	    <organization>Microsoft</organization>
 	  </author>
-	  <author fullname="Dirk Balfanz" initials="D." surname="Balfanz">
-	    <organization>Google</organization>
+	  <author fullname="Emil Lundberg" initials="E." surname="Lundberg">
+	    <organization>Yubico</organization>
 	  </author>
-	  <author fullname="Alexei Czeskis" initials="A." surname="Czeskis">
-	    <organization>Google</organization>
-	  </author>
-	  <author fullname="Arnar Birgisson" initials="A." surname="Birgisson">
-	    <organization>Google</organization>
+
+	  <date year="2021" day="8" month="April"/>
+	</front>
+	<seriesInfo value="REC-webauthn-2-20210408"
+		    name="World Wide Web Consortium Recommendation"/>
+      </reference>
+
+      <reference
+	  target="https://fidoalliance.org/specs/fido-v2.1-ps-20210615/fido-client-to-authenticator-protocol-v2.1-ps-20210615.html"
+	  anchor="FIDO.v2.1-ps-20210615">
+	<front>
+	  <title>Client to Authenticator Protocol (CTAP)</title>
+
+	  <author fullname="John Bradley" initials="J." surname="Bradley">
+	    <organization>Yubico</organization>
 	  </author>
 	  <author fullname="Jeff Hodges" initials="J." surname="Hodges">
-	    <organization>PayPal</organization>
+	    <organization>Google</organization>
 	  </author>
-	  <author fullname="Michael B. Jones" initials="M.B." surname="B. Jones">
+	  <author fullname="Michael B. Jones" initials="M.B." surname="Jones">
+	    <organization>Microsoft</organization>
+	  </author>
+	  <author fullname="Akshay Kumar" initials="A." surname="Kumar">
 	    <organization>Microsoft</organization>
 	  </author>
 	  <author fullname="Rolf Lindemann" initials="R." surname="Lindemann">
 	    <organization>Nok Nok Labs</organization>
 	  </author>
+	  <author fullname="Johan Verrept" initials="J." surname="Verrept">
+	    <organization>OneSpan</organization>
+	  </author>
 
-	  <date year="2016" day="31" month="May"/>
+	  <date year="2021" day="15" month="June"/>
 	</front>
-	<seriesInfo value="WD-webauthn-20160531"
-		    name="World Wide Web Consortium First Public Working Draft"/>
-	<format target="http://www.w3.org/TR/2013/WD-webauthn-20160531/" type="HTML"/>
+	<seriesInfo value="v2.1-ps-20210615"
+		    name="FIDO Alliance Proposed Standard"/>
       </reference>
 
     </references>
@@ -391,12 +427,13 @@
     <section anchor="Acknowledgements" title="Acknowledgements">
       <t>
 	The phishing-resistant authentication definition is a result of earlier work done
-	by the OpenID Provider Authentication Policy Extension working group.
+	by the OpenID Provider Authentication Policy Extension (PAPE) working group.
+	Christiaan Brand suggested creation and registration of the <spanx style="verb">pop</spanx> ACR value.
       </t>
     </section>
 
     <section anchor="Notices" title="Notices">
-      <t>Copyright (c) 2020 The OpenID Foundation.</t>
+      <t>Copyright (c) 2021 The OpenID Foundation.</t>
 
       <t>The OpenID Foundation (OIDF) grants to any Contributor, developer,
       implementer, or other interested party a non-exclusive, royalty free,
@@ -432,18 +469,6 @@
       specification.</t>
     </section>
 
-    <section anchor="TBD" title="Open Issues">
-      <t>
-	In the IANA registration for the <spanx style="verb">phr</spanx> (phishing-resistant)
-	acr value, should we reuse the URI http://schemas.openid.net/pape/policies/2007/06/phishing-resistant
-	already defined by <xref target="OpenID.PAPE"/> with this meaning,
-	or define a new one that's parallel to http://schemas.openid.net/acr/2016/07/phishing-resistant-hardware?
-	(This may not matter a lot since the short names
-	<spanx style="verb">phr</spanx> and <spanx style="verb">phrh</spanx>
-	are what would be used in practice in OpenID Connect anyway.)
-      </t>
-    </section>
-
     <section anchor="History" title="Document History">
       <t>[[ To be removed from the final specification ]]</t>
 
@@ -451,7 +476,10 @@
 	-01
 	<list style="symbols">
           <t>
-	    Test push to new Git repository https://bitbucket.org/openid/eap/. Also a test
+	    Created new <spanx style="verb">pop</spanx> Authentication Methods References value.
+	  </t>
+          <t>
+	    Updated to use current WebAuthn and FIDO2 references.
 	  </t>
         </list>
       </t>
