@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="US-ASCII"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type='text/xsl' href='http://xml2rfc.tools.ietf.org/authoring/rfc2629.xslt' ?>
 <!DOCTYPE rfc PUBLIC "-//IETF//DTD RFC 2629//EN" "http://xml2rfc.tools.ietf.org/authoring/rfc2629.dtd">
 <!--
@@ -11,7 +11,8 @@
   document and not a private document, as the private="..." declaration could
   be taken to indicate.
 -->
-<rfc category="std" docName="openid-connect-eap-acr-values-1_0" ipr="none">
+<rfc category="std" docName="openid-connect-eap-acr-values-1_0" ipr="none"
+     xmlns:xi="http://www.w3.org/2001/XInclude">
 
   <?rfc toc="yes" ?>
   <?rfc tocdepth="5" ?>
@@ -23,17 +24,18 @@
 
   <front>
     <title abbrev="OpenID Connect EAP ACR Values 1.0">OpenID Connect
-    Extended Authentication Profile (EAP) ACR Values 1.0 - draft 01</title>
+    Extended Authentication Profile (EAP) ACR Values 1.0 - draft 02</title>
 
     <author fullname="Michael B. Jones" initials="M.B." surname="Jones">
-      <organization abbrev="Microsoft">Microsoft</organization>
+      <organization abbrev="Self-Issued Consulting">Self-Issued Consulting</organization>
       <address>
-        <email>mbj@microsoft.com</email>
+	<email>michael_b_jones@hotmail.com</email>
+
 	<uri>https://self-issued.info/</uri>
       </address>
     </author>
 
-    <date day="13" month="October" year="2021" />
+    <date day="23" month="March" year="2025" />
 
     <workgroup>OpenID Extended Authentication Profile (EAP) Working Group</workgroup>
 
@@ -85,29 +87,21 @@
 	and another is defined that requests that
 	phishing-resistant authentication with a hardware-protected key be performed.
 	These policies can be satisfied, for instance,
-	by using W3C scoped credentials <xref target="W3C.REC-webauthn-2-20210408"/>
-	or FIDO authenticators <xref target="FIDO.v2.1-ps-20210615"/>.
+	by using W3C scoped credentials <xref target="W3C.WebAuthn"/>
+	or FIDO authenticators <xref target="FIDO.CTAP"/>.
       </t>
 
       <section anchor="rnc" title="Requirements Notation and Conventions">
-        <t>The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
-        "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this
-        document are to be interpreted as described in <xref
-        target="RFC2119">RFC 2119</xref>.</t>
-
 	<t>
-	  In the .txt version of this specification,
-	  values are quoted to indicate that they are to be taken literally.
-	  When using these values in protocol messages,
-	  the quotes MUST NOT be used as part of the value.
-	  In the HTML version of this specification,
-	  values to be taken literally are indicated by
-	  the use of <spanx style="verb">this fixed-width font</spanx>.
+	  The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+	  "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this
+	  document are to be interpreted as described in
+	  BCP 14 <xref target="RFC2119"/> <xref target="RFC8174"/>.
 	</t>
       </section>
 
       <section anchor="Terminology" title="Terminology">
-        <t>
+	<t>
 	  This specification uses the terms 
 	  defined by
 	  <xref target="OpenID.Core">OpenID Connect Core 1.0</xref>.
@@ -181,17 +175,17 @@
     <section anchor="Security" title="Security Considerations">
       <t>
 	Per commonly accepted security practices, it should be noted that
-        the overall strength of any authentication is only as strong as its
-        weakest step. It is thus recommended that provisioning of
-        phishing-resistant and other credentials stronger than shared secrets
-        should be accomplished using methods that are at least as strong as the
-        credential being provisioned. By counter-example, allowing people to
-        retrieve a phishing-resistant credential using only a phishable shared
-        secret negates much of the value provided by the phishing-resistant
-        credential itself.
-        Similarly, sometimes using a phishing-resistant method when a
-        phishable method continues to also sometimes be employed may still
-        enable phishing attacks to compromise the authentication.
+	the overall strength of any authentication is only as strong as its
+	weakest step. It is thus recommended that provisioning of
+	phishing-resistant and other credentials stronger than shared secrets
+	should be accomplished using methods that are at least as strong as the
+	credential being provisioned. By counter-example, allowing people to
+	retrieve a phishing-resistant credential using only a phishable shared
+	secret negates much of the value provided by the phishing-resistant
+	credential itself.
+	Similarly, sometimes using a phishing-resistant method when a
+	phishable method continues to also sometimes be employed may still
+	enable phishing attacks to compromise the authentication.
       </t>
     </section>
 
@@ -215,13 +209,13 @@
 		Name: <spanx style="verb">phr</spanx>
 	      </t>
 	      <t>
-		Informational URI: [[ this specification ]]
+		Informational URI: <xref target="acrValues"/> of this specification
 	      </t>
 	      <t>
-		Reference: mbj@microsoft.com
+		Reference: michael_b_jones@hotmail.com
 	      </t>
 	      <t>
-		Context Class: N/A
+		Context Class: phishing-resistant.xsd
 	      </t>
 	    </list>
 	  </t>
@@ -234,13 +228,13 @@
 		Name: <spanx style="verb">phrh</spanx>
 	      </t>
 	      <t>
-		Informational URI: [[ this specification ]]
+		Informational URI: <xref target="acrValues"/> of this specification
 	      </t>
 	      <t>
-		Reference: mbj@microsoft.com
+		Reference: michael_b_jones@hotmail.com
 	      </t>
 	      <t>
-		Context Class: N/A
+		Context Class: phishing-resistant-hardware.xsd
 	      </t>
 	    </list>
 	  </t>
@@ -269,7 +263,7 @@
 		Change Controller: OpenID Foundation Enhanced Authentication Profile Working Group - openid-specs-eap@lists.openid.net
 	      </t>
 	      <t>
-		Specification Document(s): [[ this specification ]]
+		Specification Document(s): <xref target="amrValue"/> of this specification
 	      </t>
 	    </list>
 	  </t>
@@ -283,62 +277,65 @@
 
   <back>
     <references title="Normative References">
-      <?rfc include="http://xml2rfc.tools.ietf.org/public/rfc/bibxml/reference.RFC.2119"?>
-      <?rfc include="http://xml2rfc.tools.ietf.org/public/rfc/bibxml/reference.RFC.6711"?>
-      <?rfc include="http://xml2rfc.tools.ietf.org/public/rfc/bibxml/reference.RFC.6749"?>
-      <?rfc include="http://xml2rfc.tools.ietf.org/public/rfc/bibxml/reference.RFC.8176"?>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.2119"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6749"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.8174"/>
 
       <reference anchor="OpenID.Core" target="https://openid.net/specs/openid-connect-core-1_0.html">
-        <front>
-          <title>OpenID Connect Core 1.0</title>
+	<front>
+	  <title>OpenID Connect Core 1.0</title>
 
-          <author fullname="Nat Sakimura" initials="N." surname="Sakimura">
-            <organization abbrev="NRI">Nomura Research Institute, Ltd.</organization>
-          </author>
-
-          <author fullname="John Bradley" initials="J." surname="Bradley">
-            <organization abbrev="Ping Identity">Ping Identity</organization>
-          </author>
-
-          <author fullname="Michael B. Jones" initials="M.B." surname="Jones">
-            <organization abbrev="Microsoft">Microsoft</organization>
-          </author>
-
-          <author fullname="Breno de Medeiros" initials="B." surname="de Medeiros">
-            <organization abbrev="Google">Google</organization>
-          </author>
-
-	  <author fullname="Chuck Mortimore" initials="C." surname="Mortimore">
-	    <organization abbrev="Salesforce">Salesforce</organization>
+	  <author fullname="Nat Sakimura" initials="N." surname="Sakimura">
+	    <organization abbrev="NAT.Consulting (was at NRI)">NAT.Consulting</organization>
 	  </author>
 
-          <date day="8" month="November" year="2014"/>
-        </front>
-      </reference>
+	  <author fullname="John Bradley" initials="J." surname="Bradley">
+	    <organization abbrev="Yubico (was at Ping Identity)">Yubico</organization>
+	  </author>
 
-      <reference anchor="IANA.LoA" target="https://www.iana.org/assignments/loa-profiles">
-        <front>
-          <title>Level of Assurance (LoA) Profiles</title>
-          <author>
-            <organization>IANA</organization>
-          </author>
-	  <date/>
-        </front>
-      </reference>
+	  <author fullname="Michael B. Jones" initials="M.B." surname="Jones">
+	    <organization abbrev="Self-Issued Consulting (was at Microsoft)">Self-Issued Consulting</organization>
+	  </author>
 
-      <reference anchor="IANA.AMR" target="https://www.iana.org/assignments/authentication-method-reference-values">
-        <front>
-          <title>Authentication Method Reference Values</title>
-          <author>
-            <organization>IANA</organization>
-          </author>
-	  <date/>
-        </front>
+	  <author fullname="Breno de Medeiros" initials="B." surname="de Medeiros">
+	    <organization abbrev="Google">Google</organization>
+	  </author>
+
+	  <author fullname="Chuck Mortimore" initials="C." surname="Mortimore">
+	    <organization abbrev="Disney (was at Salesforce)">Disney</organization>
+	  </author>
+
+	  <date day="15" month="December" year="2023"/>
+	</front>
       </reference>
 
     </references>
 
     <references title="Informative References">
+
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6711"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.8176"/>
+
+      <reference anchor="IANA.AMR" target="https://www.iana.org/assignments/authentication-method-reference-values">
+	<front>
+	  <title>Authentication Method Reference Values</title>
+	  <author>
+	    <organization>IANA</organization>
+	  </author>
+	  <date/>
+	</front>
+      </reference>
+
+      <reference anchor="IANA.LoA" target="https://www.iana.org/assignments/loa-profiles">
+	<front>
+	  <title>Level of Assurance (LoA) Profiles</title>
+	  <author>
+	    <organization>IANA</organization>
+	  </author>
+	  <date/>
+	</front>
+      </reference>
+
       <reference anchor="OpenID.PAPE" target="https://openid.net/specs/openid-provider-authentication-policy-extension-1_0.html">
 	<front>
 	  <title abbrev="OpenID Provider Auth Policy Extension">OpenID Provider
@@ -365,7 +362,7 @@
 
       <reference
 	  target="https://www.w3.org/TR/2021/REC-webauthn-2-20210408/"
-	  anchor="W3C.REC-webauthn-2-20210408">
+	  anchor="W3C.WebAuthn">
 	<front>
 	  <title>Web Authentication: An API for accessing Public Key Credentials Level 2</title>
 
@@ -392,19 +389,16 @@
       </reference>
 
       <reference
-	  target="https://fidoalliance.org/specs/fido-v2.1-ps-20210615/fido-client-to-authenticator-protocol-v2.1-ps-20210615.html"
-	  anchor="FIDO.v2.1-ps-20210615">
+	  target="https://fidoalliance.org/specs/fido-v2.2-ps-20250228/fido-client-to-authenticator-protocol-v2.2-ps-20250228.html"
+	  anchor="FIDO.CTAP">
 	<front>
 	  <title>Client to Authenticator Protocol (CTAP)</title>
 
 	  <author fullname="John Bradley" initials="J." surname="Bradley">
 	    <organization>Yubico</organization>
 	  </author>
-	  <author fullname="Jeff Hodges" initials="J." surname="Hodges">
-	    <organization>Google</organization>
-	  </author>
 	  <author fullname="Michael B. Jones" initials="M.B." surname="Jones">
-	    <organization>Microsoft</organization>
+	    <organization>Independent</organization>
 	  </author>
 	  <author fullname="Akshay Kumar" initials="A." surname="Kumar">
 	    <organization>Microsoft</organization>
@@ -415,10 +409,13 @@
 	  <author fullname="Johan Verrept" initials="J." surname="Verrept">
 	    <organization>OneSpan</organization>
 	  </author>
+	  <author fullname="David Waite" initials="D." surname="Waite">
+	    <organization>Ping Identity</organization>
+	  </author>
 
-	  <date year="2021" day="15" month="June"/>
+	  <date day="28" month="February" year="2025"/>
 	</front>
-	<seriesInfo value="v2.1-ps-20210615"
+	<seriesInfo value="v2.2-ps-20250228"
 		    name="FIDO Alliance Proposed Standard"/>
       </reference>
 
@@ -429,68 +426,87 @@
 	The phishing-resistant authentication definition is a result of earlier work done
 	by the OpenID Provider Authentication Policy Extension (PAPE) working group.
 	Christiaan Brand suggested creation and registration of the <spanx style="verb">pop</spanx> ACR value.
+	Leif Johansson helped with the Level of Assurance Profiles registrations.
       </t>
     </section>
 
     <section anchor="Notices" title="Notices">
-      <t>Copyright (c) 2021 The OpenID Foundation.</t>
-
-      <t>The OpenID Foundation (OIDF) grants to any Contributor, developer,
-      implementer, or other interested party a non-exclusive, royalty free,
-      worldwide copyright license to reproduce, prepare derivative works from,
-      distribute, perform and display, this Implementers Draft or Final
-      Specification solely for the purposes of (i) developing specifications,
-      and (ii) implementing Implementers Drafts and Final Specifications based
-      on such documents, provided that attribution be made to the OIDF as the
-      source of the material, but that such attribution does not indicate an
-      endorsement by the OIDF.</t>
-
-      <t>The technology described in this specification was made available
-      from contributions from various sources, including members of the OpenID
-      Foundation and others. Although the OpenID Foundation has taken steps to
-      help ensure that the technology is available for distribution, it takes
-      no position regarding the validity or scope of any intellectual property
-      or other rights that might be claimed to pertain to the implementation
-      or use of the technology described in this specification or the extent
-      to which any license under such rights might or might not be available;
-      neither does it represent that it has made any independent effort to
-      identify any such rights. The OpenID Foundation and the contributors to
-      this specification make no (and hereby expressly disclaim any)
-      warranties (express, implied, or otherwise), including implied
-      warranties of merchantability, non-infringement, fitness for a
-      particular purpose, or title, related to this specification, and the
-      entire risk as to implementing this specification is assumed by the
-      implementer. The OpenID Intellectual Property Rights policy requires
-      contributors to offer a patent promise not to assert certain patent
-      claims against other contributors and against implementers. The OpenID
-      Foundation invites any interested party to bring to its attention any
-      copyrights, patents, patent applications, or other proprietary rights
-      that may cover technology that may be required to practice this
-      specification.</t>
+      <t>
+	Copyright (c) 2025 The OpenID Foundation.
+      </t>
+      <t>
+	The OpenID Foundation (OIDF) grants to any Contributor, developer,
+	implementer, or other interested party a non-exclusive, royalty free,
+	worldwide copyright license to reproduce, prepare derivative works from,
+	distribute, perform and display, this Implementers Draft, Final
+	Specification, or Final Specification Incorporating Errata Corrections
+	solely for the purposes of (i) developing specifications,
+	and (ii) implementing Implementers Drafts, Final Specifications,
+	and Final Specification Incorporating Errata Corrections based
+	on such documents, provided that attribution be made to the OIDF as the
+	source of the material, but that such attribution does not indicate an
+	endorsement by the OIDF.
+      </t>
+      <t>
+	The technology described in this specification was made available
+	from contributions from various sources, including members of the OpenID
+	Foundation and others. Although the OpenID Foundation has taken steps to
+	help ensure that the technology is available for distribution, it takes
+	no position regarding the validity or scope of any intellectual property
+	or other rights that might be claimed to pertain to the implementation
+	or use of the technology described in this specification or the extent
+	to which any license under such rights might or might not be available;
+	neither does it represent that it has made any independent effort to
+	identify any such rights. The OpenID Foundation and the contributors to
+	this specification make no (and hereby expressly disclaim any)
+	warranties (express, implied, or otherwise), including implied
+	warranties of merchantability, non-infringement, fitness for a
+	particular purpose, or title, related to this specification, and the
+	entire risk as to implementing this specification is assumed by the
+	implementer. The OpenID Intellectual Property Rights policy
+	(found at openid.net) requires
+	contributors to offer a patent promise not to assert certain patent
+	claims against other contributors and against implementers.
+	OpenID invites any interested party to bring to its attention any
+	copyrights, patents, patent applications, or other proprietary rights
+	that may cover technology that may be required to practice this
+	specification.
+      </t>
     </section>
 
     <section anchor="History" title="Document History">
       <t>[[ To be removed from the final specification ]]</t>
 
       <t>
+	-02
+	<list style="symbols">
+	  <t>
+	    Added Context Class values to <spanx style="verb">phr</spanx> and
+	    <spanx style="verb">phrh</spanx> entries to enable registrations
+	    in the IANA "Level of Assurance (LoA) Profiles" registry.
+	  </t>
+	</list>
+      </t>
+
+      <t>
 	-01
 	<list style="symbols">
-          <t>
+	  <t>
 	    Created new <spanx style="verb">pop</spanx> Authentication Methods References value.
 	  </t>
-          <t>
+	  <t>
 	    Updated to use current WebAuthn and FIDO2 references.
 	  </t>
-        </list>
+	</list>
       </t>
 
       <t>
 	-00
 	<list style="symbols">
-          <t>
+	  <t>
 	    Created initial version.
 	  </t>
-        </list>
+	</list>
       </t>
     </section>
   </back>
