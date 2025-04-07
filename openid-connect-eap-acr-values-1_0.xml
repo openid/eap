@@ -188,7 +188,7 @@
 	enable phishing attacks to compromise the authentication.
       </t>
       <t>
-	The downgrade attacks described in Section 10.5 of <xref target="RFC9101"/>
+	The downgrade attack described in Section 10.5 of <xref target="RFC9101"/>
 	can be prevented by using signed requests, as defined in
 	Section 6 of <xref target="OpenID.Core"/> and <xref target="RFC9101"/>.
 	In particular, using signed requests prevents modification or removal
@@ -434,7 +434,8 @@
 	The phishing-resistant authentication definition is a result of earlier work done
 	by the OpenID Provider Authentication Policy Extension (PAPE) working group.
 	Christiaan Brand suggested creation and registration of the <spanx style="verb">pop</spanx> ACR value.
-	Leif Johansson helped with the Level of Assurance Profiles registrations.
+	Andrii Deinega suggested adding Security Considerations about preventing downgrade attacks.
+	Leif Johansson helped with the IANA Level of Assurance (LoA) Profiles registrations.
       </t>
     </section>
 
