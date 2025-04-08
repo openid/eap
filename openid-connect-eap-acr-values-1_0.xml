@@ -35,7 +35,7 @@
       </address>
     </author>
 
-    <date day="7" month="April" year="2025" />
+    <date day="8" month="April" year="2025" />
 
     <workgroup>OpenID Extended Authentication Profile (EAP) Working Group</workgroup>
 
@@ -193,6 +193,18 @@
 	Section 6 of <xref target="OpenID.Core"/> and <xref target="RFC9101"/>.
 	In particular, using signed requests prevents modification or removal
 	of the <spanx style="verb">acr_values</spanx> request parameter.
+      </t>
+      <t>
+	It is the responsibility of the Relying Party to validate that the value of
+	any <spanx style="verb">acr</spanx> (Authentication Context Class Reference)
+	claim received meets its requirements,
+	including that an <spanx style="verb">acr</spanx> claim is provided,
+	when required.
+	In particular, if the RP's request included an
+	<spanx style="verb">acr_values</spanx> request parameter,
+	it should verify that any <spanx style="verb">acr</spanx> value received
+	is in the set requested
+	or that the it is otherwise compatible with its authentication requirements.
       </t>
     </section>
 
@@ -435,6 +447,9 @@
 	by the OpenID Provider Authentication Policy Extension (PAPE) working group.
 	Christiaan Brand suggested creation and registration of the <spanx style="verb">pop</spanx> ACR value.
 	Andrii Deinega suggested adding Security Considerations about preventing downgrade attacks.
+	Brian Campbell suggested adding Security Considerations about
+	it being the RP's responsibility to validate that the received
+	<spanx style="verb">acr</spanx> value meets its needs.
 	Leif Johansson helped with the IANA Level of Assurance (LoA) Profiles registrations.
       </t>
     </section>
@@ -492,6 +507,11 @@
 	  <t>
 	    Added Security Considerations text about preventing downgrade attacks
 	    by using signed requests.
+	  </t>
+	  <t>
+	    Added Security Considerations text about
+	    it being the RP's responsibility to validate that the received
+	    <spanx style="verb">acr</spanx> value meets its needs.
 	  </t>
 	</list>
       </t>
