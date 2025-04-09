@@ -35,7 +35,7 @@
       </address>
     </author>
 
-    <date day="8" month="April" year="2025" />
+    <date day="9" month="April" year="2025" />
 
     <workgroup>OpenID Extended Authentication Profile (EAP) Working Group</workgroup>
 
@@ -204,7 +204,7 @@
 	<spanx style="verb">acr_values</spanx> request parameter,
 	it should verify that any <spanx style="verb">acr</spanx> value received
 	is in the set requested
-	or that the it is otherwise compatible with its authentication requirements.
+	or that it is otherwise compatible with its authentication requirements.
       </t>
     </section>
 
